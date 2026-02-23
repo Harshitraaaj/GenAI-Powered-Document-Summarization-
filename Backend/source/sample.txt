@@ -1,0 +1,55 @@
+What is DATA? 
+Data is a raw fact and is defined as individual facts, such as numbers, words, 
+measurements, observations or just descriptions of things. 
+For example, data might include individual prices, weights, addresses, ages, 
+names, temperatures, dates, or distances. 
+There are two main types of data: 
+1. Quantitative data is provided in numerical form, like the weight, 
+volume, or cost of an item. 
+2. Qualitative  data  is  descriptive,  but  non-numerical,  like  the  name, 
+gender, or eye color of a person. 
+Characteristics of Data 
+The key characteristics of the data are: 
+1. Composition: The composition of data deals with the structure of data, 
+that is, the sources of data, the granularity, the types, and the nature of 
+data as to whether it is static or real-time streaming. 
+2. Condition: The condition of data deals with the state of data, that is, 
+"Can one use this data as is for analysis?" or "Does it require cleansing 
+for further enhancement and enrichment?“ 
+Page 1 
+Vtucircle.com 
+BigDataAnalytics-BIS701-Module1
+3. Context: The context of data deals with "Where has this data been 
+generated?" "Why was this data generated?" "How sensitive is this data?" 
+"What are the events associated with this data?" and so on. 
+The other following are six other characteristics of data which are discussed 
+below: 
+1. Accuracy 
+2. Validity 
+3. Reliability 
+4. Timeliness 
+5. Relevance 
+6. Completeness 
+1. Accuracy 
+Data should be sufficiently accurate for the intended use and should be 
+captured only once, although it may have multiple uses. Data should be 
+captured at the point of activity . 
+2. Validity 
+Data should be recorded and used in compliance with relevant requirements, 
+including the correct application of any rules or definitions. This will ensure 
+consistency between periods and with similar organizations, measuring what is 
+intended to be measured. 
+3. Reliability 
+Data should reflect stable and consistent data collection processes across 
+collection points and over time. Progress toward performance targets should 
+Page 2 
+Vtucircle.com 
+BigDataAnalytics-BIS701-Module1
+reflect real changes rather than variations in data collection approaches or 
+methods. Source data is clearly identified and readily available from manual, 
+automated, or other systems and records. 
+4. Timeliness 
+Data should be captured as quickly as possible after the event or activity and 
+must be available for the intended use within a reasonable time period. Data 
+must be available quickly and frequently enough to support information needs 
+and to influence service or management decisions.

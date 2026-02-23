@@ -1,0 +1,354 @@
+2026-02-23 22:29:26,584 | INFO | app.api.api | Received summarization request: 1906.03106v1.pdf
+2026-02-23 22:29:26,591 | INFO | app.api.api | Uploaded file size: 0.80 MB
+2026-02-23 22:29:26,615 | INFO | app.api.api | Temporary file created at .\temp_c8d9dd6e5cd84126b67ddf99b4dd9dd0_1906.03106v1.pdf
+2026-02-23 22:29:26,617 | INFO | app.api.api | Starting summarization pipeline
+2026-02-23 22:29:26,641 | INFO | app.services.pipeline | Pipeline started for file: .\temp_c8d9dd6e5cd84126b67ddf99b4dd9dd0_1906.03106v1.pdf
+2026-02-23 22:29:26,644 | INFO | app.services.ingestion | Loading document: .\temp_c8d9dd6e5cd84126b67ddf99b4dd9dd0_1906.03106v1.pdf
+2026-02-23 22:29:26,646 | INFO | app.services.ingestion | Detected file type: .pdf
+2026-02-23 22:29:26,650 | INFO | app.services.ingestion | Starting PDF extraction: .\temp_c8d9dd6e5cd84126b67ddf99b4dd9dd0_1906.03106v1.pdf
+2026-02-23 22:29:26,761 | INFO | app.services.ingestion | PDF extraction completed | Pages extracted: 10 | Characters: 54401
+2026-02-23 22:29:26,764 | INFO | app.services.ingestion | Document ingestion completed successfully
+2026-02-23 22:29:26,766 | INFO | app.services.pipeline | Document ingestion completed | Characters extracted: 54401 | Time: 0.12s
+2026-02-23 22:29:26,768 | INFO | app.services.chunking | Starting document chunking
+2026-02-23 22:29:26,770 | INFO | app.services.chunking | Chunk configuration | chunk_size=1400, overlap=100
+2026-02-23 22:29:27,142 | INFO | app.services.chunking | Chunking completed successfully | Total chunks: 11
+2026-02-23 22:29:27,144 | INFO | app.services.pipeline | Chunking completed | Total chunks: 11 | Time: 0.38s
+2026-02-23 22:29:27,146 | INFO | app.services.summarizer | Hierarchical summarization started
+2026-02-23 22:29:27,148 | INFO | app.services.summarizer | Starting parallel chunk summarization | workers=2
+2026-02-23 22:29:27,157 | INFO | app.services.summarizer | Summarizing chunk 1
+2026-02-23 22:29:27,159 | INFO | app.services.summarizer | Summarizing chunk 2
+2026-02-23 22:29:31,287 | INFO | app.services.summarizer | Bedrock response received | latency=4.13s
+2026-02-23 22:29:31,291 | INFO | app.services.summarizer | Summarizing chunk 3
+2026-02-23 22:29:31,526 | INFO | app.services.summarizer | Bedrock response received | latency=4.35s
+2026-02-23 22:29:31,530 | INFO | app.services.summarizer | Summarizing chunk 4
+2026-02-23 22:29:33,396 | INFO | app.services.summarizer | Bedrock response received | latency=1.86s
+2026-02-23 22:29:33,398 | INFO | app.services.summarizer | Summarizing chunk 5
+2026-02-23 22:29:33,427 | INFO | app.services.summarizer | Bedrock response received | latency=2.13s
+2026-02-23 22:29:33,429 | INFO | app.services.summarizer | Summarizing chunk 6
+2026-02-23 22:29:35,769 | INFO | app.services.summarizer | Bedrock response received | latency=2.37s
+2026-02-23 22:29:35,772 | INFO | app.services.summarizer | Summarizing chunk 7
+2026-02-23 22:29:35,912 | INFO | app.services.summarizer | Bedrock response received | latency=2.48s
+2026-02-23 22:29:35,915 | INFO | app.services.summarizer | Summarizing chunk 8
+2026-02-23 22:29:37,870 | INFO | app.services.summarizer | Bedrock response received | latency=2.1s
+2026-02-23 22:29:37,874 | INFO | app.services.summarizer | Summarizing chunk 9
+2026-02-23 22:29:38,113 | INFO | app.services.summarizer | Bedrock response received | latency=2.2s
+2026-02-23 22:29:38,117 | INFO | app.services.summarizer | Summarizing chunk 10
+2026-02-23 22:29:39,886 | INFO | app.services.summarizer | Bedrock response received | latency=2.01s
+2026-02-23 22:29:39,886 | INFO | app.services.summarizer | Summarizing chunk 11
+2026-02-23 22:29:40,128 | INFO | app.services.summarizer | Bedrock response received | latency=2.01s
+2026-02-23 22:29:42,010 | INFO | app.services.summarizer | Bedrock response received | latency=2.12s
+2026-02-23 22:29:42,012 | INFO | app.services.summarizer | Parallel chunk summarization completed
+2026-02-23 22:29:42,015 | INFO | app.services.summarizer | Valid chunk summaries: 11/11
+2026-02-23 22:29:42,018 | INFO | app.services.summarizer | Generating section summary 1
+2026-02-23 22:29:43,903 | INFO | app.services.summarizer | Bedrock response received | latency=1.88s
+2026-02-23 22:29:43,906 | INFO | app.services.summarizer | Generating section summary 2
+2026-02-23 22:29:45,595 | INFO | app.services.summarizer | Bedrock response received | latency=1.69s
+2026-02-23 22:29:45,598 | INFO | app.services.summarizer | Generating executive summary
+2026-02-23 22:29:47,247 | INFO | app.services.summarizer | Bedrock response received | latency=1.65s
+2026-02-23 22:29:47,249 | INFO | app.services.summarizer | Hierarchical summarization completed
+2026-02-23 22:29:47,259 | INFO | app.services.pipeline | Hierarchical summarization completed | Time: 20.11s
+2026-02-23 22:29:47,261 | ERROR | app.services.pipeline | Pipeline execution failed
+Traceback (most recent call last):
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\app\services\pipeline.py", line 135, in run_pipeline
+    validated_output = SummarizationOutput(**raw_result)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: app.models.schema.SummarizationOutput() argument after ** must be a mapping, not NoneType
+2026-02-23 22:29:47,273 | ERROR | app.api.api | Pipeline execution failed for file: 1906.03106v1.pdf
+Traceback (most recent call last):
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\app\api\api.py", line 76, in summarize_document
+    result = await run_in_threadpool(run_pipeline, temp_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\app\services\pipeline.py", line 135, in run_pipeline
+    validated_output = SummarizationOutput(**raw_result)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: app.models.schema.SummarizationOutput() argument after ** must be a mapping, not NoneType
+2026-02-23 22:29:47,298 | INFO | app.api.api | Temporary file deleted: .\temp_c8d9dd6e5cd84126b67ddf99b4dd9dd0_1906.03106v1.pdf
+2026-02-23 22:36:32,960 | INFO | app.api.api | Received summarization request: 1906.03106v1.pdf
+2026-02-23 22:36:32,978 | INFO | app.api.api | Uploaded file size: 0.80 MB
+2026-02-23 22:36:32,998 | INFO | app.api.api | Temporary file created at .\temp_0063f0660785404a8c5fdb6016a2cccf_1906.03106v1.pdf
+2026-02-23 22:36:32,999 | INFO | app.api.api | Starting summarization pipeline
+2026-02-23 22:36:33,012 | INFO | app.services.pipeline | Pipeline started for file: .\temp_0063f0660785404a8c5fdb6016a2cccf_1906.03106v1.pdf
+2026-02-23 22:36:33,028 | INFO | app.services.ingestion | Loading document: .\temp_0063f0660785404a8c5fdb6016a2cccf_1906.03106v1.pdf
+2026-02-23 22:36:33,031 | INFO | app.services.ingestion | Detected file type: .pdf
+2026-02-23 22:36:33,031 | INFO | app.services.ingestion | Starting PDF extraction: .\temp_0063f0660785404a8c5fdb6016a2cccf_1906.03106v1.pdf
+2026-02-23 22:36:33,193 | INFO | app.services.ingestion | PDF extraction completed | Pages extracted: 10 | Characters: 54401
+2026-02-23 22:36:33,193 | INFO | app.services.ingestion | Document ingestion completed successfully
+2026-02-23 22:36:33,193 | INFO | app.services.pipeline | Document ingestion completed | Characters extracted: 54401 | Time: 0.16s
+2026-02-23 22:36:33,193 | INFO | app.services.chunking | Starting document chunking
+2026-02-23 22:36:33,211 | INFO | app.services.chunking | Chunk configuration | chunk_size=1400, overlap=100
+2026-02-23 22:36:33,493 | INFO | app.services.chunking | Chunking completed successfully | Total chunks: 11
+2026-02-23 22:36:33,493 | INFO | app.services.pipeline | Chunking completed | Total chunks: 11 | Time: 0.3s
+2026-02-23 22:36:33,493 | INFO | app.services.summarizer | Hierarchical summarization started
+2026-02-23 22:36:33,493 | INFO | app.services.summarizer | Starting parallel chunk summarization | workers=2
+2026-02-23 22:36:33,510 | INFO | app.services.summarizer | Summarizing chunk 1
+2026-02-23 22:36:33,511 | INFO | app.services.summarizer | Summarizing chunk 2
+2026-02-23 22:36:33,511 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:33,511 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:37,355 | INFO | app.services.summarizer | Bedrock response received | latency=3.84s
+2026-02-23 22:36:37,358 | INFO | app.services.summarizer | Summarizing chunk 3
+2026-02-23 22:36:37,360 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:37,521 | INFO | app.services.summarizer | Bedrock response received | latency=4.01s
+2026-02-23 22:36:37,522 | INFO | app.services.summarizer | Summarizing chunk 4
+2026-02-23 22:36:37,525 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:39,407 | INFO | app.services.summarizer | Bedrock response received | latency=2.05s
+2026-02-23 22:36:39,424 | INFO | app.services.summarizer | Summarizing chunk 5
+2026-02-23 22:36:39,424 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:39,675 | INFO | app.services.summarizer | Bedrock response received | latency=2.15s
+2026-02-23 22:36:39,675 | INFO | app.services.summarizer | Summarizing chunk 6
+2026-02-23 22:36:39,675 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:41,331 | INFO | app.services.summarizer | Bedrock response received | latency=1.91s
+2026-02-23 22:36:41,340 | INFO | app.services.summarizer | Summarizing chunk 7
+2026-02-23 22:36:41,340 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:42,057 | INFO | app.services.summarizer | Bedrock response received | latency=2.38s
+2026-02-23 22:36:42,057 | INFO | app.services.summarizer | Summarizing chunk 8
+2026-02-23 22:36:42,057 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:43,156 | INFO | app.services.summarizer | Bedrock response received | latency=1.82s
+2026-02-23 22:36:43,156 | INFO | app.services.summarizer | Summarizing chunk 9
+2026-02-23 22:36:43,156 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:44,371 | INFO | app.services.summarizer | Bedrock response received | latency=2.31s
+2026-02-23 22:36:44,373 | INFO | app.services.summarizer | Summarizing chunk 10
+2026-02-23 22:36:44,373 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:45,239 | INFO | app.services.summarizer | Bedrock response received | latency=2.07s
+2026-02-23 22:36:45,254 | INFO | app.services.summarizer | Summarizing chunk 11
+2026-02-23 22:36:45,256 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:46,289 | INFO | app.services.summarizer | Bedrock response received | latency=1.92s
+2026-02-23 22:36:47,044 | INFO | app.services.summarizer | Bedrock response received | latency=1.79s
+2026-02-23 22:36:47,055 | INFO | app.services.summarizer | Parallel chunk summarization completed
+2026-02-23 22:36:47,055 | INFO | app.services.summarizer | Valid chunk summaries: 11/11
+2026-02-23 22:36:47,055 | INFO | app.services.summarizer | Generating section summary 1
+2026-02-23 22:36:47,071 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:49,288 | INFO | app.services.summarizer | Bedrock response received | latency=2.22s
+2026-02-23 22:36:49,288 | INFO | app.services.summarizer | Generating section summary 2
+2026-02-23 22:36:49,288 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:50,820 | INFO | app.services.summarizer | Bedrock response received | latency=1.53s
+2026-02-23 22:36:50,820 | INFO | app.services.summarizer | Generating executive summary
+2026-02-23 22:36:50,820 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:36:52,561 | INFO | app.services.summarizer | Bedrock response received | latency=1.74s
+2026-02-23 22:36:52,570 | INFO | app.services.summarizer | Hierarchical summarization completed
+2026-02-23 22:36:52,570 | INFO | app.services.pipeline | Hierarchical summarization completed | Time: 19.08s
+2026-02-23 22:36:52,570 | INFO | app.models.schema | Schema validation successful | Chunks: 11 | Sections: 2
+2026-02-23 22:36:52,570 | INFO | app.services.pipeline | Schema validation successful | Time: 0.0s
+2026-02-23 22:36:52,570 | INFO | app.services.pipeline | Pipeline completed successfully | Total execution time: 19.54s
+2026-02-23 22:36:52,570 | INFO | app.api.api | Summarization completed successfully for 1906.03106v1.pdf
+2026-02-23 22:36:52,586 | INFO | app.api.api | Temporary file deleted: .\temp_0063f0660785404a8c5fdb6016a2cccf_1906.03106v1.pdf
+2026-02-23 22:36:52,586 | INFO | app.models.schema | Schema validation successful | Chunks: 11 | Sections: 2
+2026-02-23 22:40:40,112 | INFO | app.api.api | Received summarization request: 1906.03106v1.pdf
+2026-02-23 22:40:40,113 | INFO | app.api.api | Uploaded file size: 0.80 MB
+2026-02-23 22:40:40,114 | INFO | app.api.api | Temporary file created at .\temp_db626a4e7fec40039de5608451b15e49_1906.03106v1.pdf
+2026-02-23 22:40:40,114 | INFO | app.api.api | Starting summarization pipeline
+2026-02-23 22:40:40,133 | INFO | app.services.pipeline | Pipeline started for file: .\temp_db626a4e7fec40039de5608451b15e49_1906.03106v1.pdf
+2026-02-23 22:40:40,133 | INFO | app.services.ingestion | Loading document: .\temp_db626a4e7fec40039de5608451b15e49_1906.03106v1.pdf
+2026-02-23 22:40:40,141 | INFO | app.services.ingestion | Detected file type: .pdf
+2026-02-23 22:40:40,142 | INFO | app.services.ingestion | Starting PDF extraction: .\temp_db626a4e7fec40039de5608451b15e49_1906.03106v1.pdf
+2026-02-23 22:40:40,182 | INFO | app.services.ingestion | PDF extraction completed | Pages extracted: 10 | Characters: 54401
+2026-02-23 22:40:40,182 | INFO | app.services.ingestion | Document ingestion completed successfully
+2026-02-23 22:40:40,182 | INFO | app.services.pipeline | Document ingestion completed | Characters extracted: 54401 | Time: 0.05s
+2026-02-23 22:40:40,182 | INFO | app.services.chunking | Starting document chunking
+2026-02-23 22:40:40,182 | INFO | app.services.chunking | Chunk configuration | chunk_size=1400, overlap=100
+2026-02-23 22:40:40,389 | INFO | app.services.chunking | Chunking completed successfully | Total chunks: 11
+2026-02-23 22:40:40,389 | INFO | app.services.pipeline | Chunking completed | Total chunks: 11 | Time: 0.21s
+2026-02-23 22:40:40,389 | INFO | app.services.summarizer | Hierarchical summarization started
+2026-02-23 22:40:40,389 | INFO | app.services.summarizer | Starting parallel chunk summarization | workers=2
+2026-02-23 22:40:40,389 | INFO | app.services.summarizer | Summarizing chunk 1
+2026-02-23 22:40:40,389 | INFO | app.services.summarizer | Summarizing chunk 2
+2026-02-23 22:40:40,389 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:40,389 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:43,724 | INFO | app.services.summarizer | Bedrock response received | latency=3.33s
+2026-02-23 22:40:43,741 | INFO | app.services.summarizer | Summarizing chunk 3
+2026-02-23 22:40:43,742 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:43,908 | INFO | app.services.summarizer | Bedrock response received | latency=3.52s
+2026-02-23 22:40:43,909 | INFO | app.services.summarizer | Summarizing chunk 4
+2026-02-23 22:40:43,910 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:46,136 | INFO | app.services.summarizer | Bedrock response received | latency=2.39s
+2026-02-23 22:40:46,136 | INFO | app.services.summarizer | Summarizing chunk 5
+2026-02-23 22:40:46,136 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:46,294 | INFO | app.services.summarizer | Bedrock response received | latency=2.38s
+2026-02-23 22:40:46,296 | INFO | app.services.summarizer | Summarizing chunk 6
+2026-02-23 22:40:46,297 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:47,740 | INFO | app.services.summarizer | Bedrock response received | latency=1.6s
+2026-02-23 22:40:47,740 | INFO | app.services.summarizer | Summarizing chunk 7
+2026-02-23 22:40:47,740 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:48,796 | INFO | app.services.summarizer | Bedrock response received | latency=2.5s
+2026-02-23 22:40:48,813 | INFO | app.services.summarizer | Summarizing chunk 8
+2026-02-23 22:40:48,823 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:49,506 | INFO | app.services.summarizer | Bedrock response received | latency=1.75s
+2026-02-23 22:40:49,522 | INFO | app.services.summarizer | Summarizing chunk 9
+2026-02-23 22:40:49,522 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:51,105 | INFO | app.services.summarizer | Bedrock response received | latency=2.27s
+2026-02-23 22:40:51,105 | INFO | app.services.summarizer | Summarizing chunk 10
+2026-02-23 22:40:51,105 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:51,644 | INFO | app.services.summarizer | Bedrock response received | latency=2.12s
+2026-02-23 22:40:51,644 | INFO | app.services.summarizer | Summarizing chunk 11
+2026-02-23 22:40:51,644 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:52,972 | INFO | app.services.summarizer | Bedrock response received | latency=1.87s
+2026-02-23 22:40:53,353 | INFO | app.services.summarizer | Bedrock response received | latency=1.71s
+2026-02-23 22:40:53,353 | INFO | app.services.summarizer | Parallel chunk summarization completed
+2026-02-23 22:40:53,353 | INFO | app.services.summarizer | Valid chunk summaries: 11/11
+2026-02-23 22:40:53,353 | INFO | app.services.summarizer | Generating section summary 1
+2026-02-23 22:40:53,353 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:55,166 | INFO | app.services.summarizer | Bedrock response received | latency=1.8s
+2026-02-23 22:40:55,169 | INFO | app.services.summarizer | Generating section summary 2
+2026-02-23 22:40:55,178 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:56,637 | INFO | app.services.summarizer | Bedrock response received | latency=1.46s
+2026-02-23 22:40:56,637 | INFO | app.services.summarizer | Generating executive summary
+2026-02-23 22:40:56,637 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:40:58,036 | INFO | app.services.summarizer | Bedrock response received | latency=1.4s
+2026-02-23 22:40:58,036 | INFO | app.services.summarizer | Hierarchical summarization completed
+2026-02-23 22:40:58,036 | INFO | app.services.pipeline | Hierarchical summarization completed | Time: 17.65s
+2026-02-23 22:40:58,036 | INFO | app.models.schema | Schema validation successful | Chunks: 11 | Sections: 2
+2026-02-23 22:40:58,036 | INFO | app.services.pipeline | Schema validation successful | Time: 0.0s
+2026-02-23 22:40:58,036 | INFO | app.services.pipeline | Pipeline completed successfully | Total execution time: 17.9s
+2026-02-23 22:40:58,036 | INFO | app.api.api | Summarization completed successfully for 1906.03106v1.pdf
+2026-02-23 22:40:58,053 | INFO | app.api.api | Temporary file deleted: .\temp_db626a4e7fec40039de5608451b15e49_1906.03106v1.pdf
+2026-02-23 22:40:58,054 | INFO | app.models.schema | Schema validation successful | Chunks: 11 | Sections: 2
+{"timestamp": "2026-02-23T17:15:31.387813", "level": "INFO", "logger": "app.api.api", "message": "Received summarization request: 1906.03106v1.pdf", "module": "api", "function": "summarize_document", "line": 36}
+{"timestamp": "2026-02-23T17:15:31.390236", "level": "INFO", "logger": "app.api.api", "message": "Uploaded file size: 0.80 MB", "module": "api", "function": "summarize_document", "line": 50}
+{"timestamp": "2026-02-23T17:15:31.401435", "level": "INFO", "logger": "app.api.api", "message": "Temporary file created at .\\temp_b6781d7985264dc790d4e476e957d69d_1906.03106v1.pdf", "module": "api", "function": "summarize_document", "line": 71}
+{"timestamp": "2026-02-23T17:15:31.403025", "level": "INFO", "logger": "app.api.api", "message": "Starting summarization pipeline", "module": "api", "function": "summarize_document", "line": 74}
+{"timestamp": "2026-02-23T17:15:31.412640", "level": "INFO", "logger": "app.services.pipeline", "message": "Pipeline started for file: .\\temp_b6781d7985264dc790d4e476e957d69d_1906.03106v1.pdf", "module": "pipeline", "function": "run_pipeline", "line": 86}
+{"timestamp": "2026-02-23T17:15:31.413535", "level": "INFO", "logger": "app.services.ingestion", "message": "Loading document: .\\temp_b6781d7985264dc790d4e476e957d69d_1906.03106v1.pdf", "module": "ingestion", "function": "load_document", "line": 188}
+{"timestamp": "2026-02-23T17:15:31.414541", "level": "INFO", "logger": "app.services.ingestion", "message": "Detected file type: .pdf", "module": "ingestion", "function": "load_document", "line": 196}
+{"timestamp": "2026-02-23T17:15:31.414541", "level": "INFO", "logger": "app.services.ingestion", "message": "Starting PDF extraction: .\\temp_b6781d7985264dc790d4e476e957d69d_1906.03106v1.pdf", "module": "ingestion", "function": "extract_from_pdf", "line": 126}
+{"timestamp": "2026-02-23T17:15:31.461995", "level": "INFO", "logger": "app.services.ingestion", "message": "PDF extraction completed | Pages extracted: 10 | Characters: 54401", "module": "ingestion", "function": "extract_from_pdf", "line": 154}
+{"timestamp": "2026-02-23T17:15:31.461995", "level": "INFO", "logger": "app.services.ingestion", "message": "Document ingestion completed successfully", "module": "ingestion", "function": "load_document", "line": 211}
+{"timestamp": "2026-02-23T17:15:31.461995", "level": "INFO", "logger": "app.services.pipeline", "message": "Document ingestion completed | Characters extracted: 54401 | Time: 0.05s", "module": "pipeline", "function": "run_pipeline", "line": 100}
+{"timestamp": "2026-02-23T17:15:31.461995", "level": "INFO", "logger": "app.services.chunking", "message": "Starting document chunking", "module": "chunking", "function": "chunk_document", "line": 50}
+{"timestamp": "2026-02-23T17:15:31.461995", "level": "INFO", "logger": "app.services.chunking", "message": "Chunk configuration | chunk_size=1400, overlap=100", "module": "chunking", "function": "chunk_document", "line": 56}
+{"timestamp": "2026-02-23T17:15:31.663232", "level": "INFO", "logger": "app.services.chunking", "message": "Chunking completed successfully | Total chunks: 11", "module": "chunking", "function": "chunk_document", "line": 81}
+{"timestamp": "2026-02-23T17:15:31.663232", "level": "INFO", "logger": "app.services.pipeline", "message": "Chunking completed | Total chunks: 11 | Time: 0.2s", "module": "pipeline", "function": "run_pipeline", "line": 115}
+{"timestamp": "2026-02-23T17:15:31.665253", "level": "INFO", "logger": "app.services.summarizer", "message": "Hierarchical summarization started", "module": "summarizer", "function": "run_hierarchical_summarization", "line": 577}
+{"timestamp": "2026-02-23T17:15:31.665253", "level": "INFO", "logger": "app.services.summarizer", "message": "Starting parallel chunk summarization | workers=2", "module": "summarizer", "function": "parallel_chunk_summarization", "line": 540}
+{"timestamp": "2026-02-23T17:15:31.667272", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 1", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:31.667272", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 2", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:31.667272", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:31.671657", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:35.068425", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=3.4s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:35.068425", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 3", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:35.068425", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:35.146815", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=3.48s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:35.146815", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 4", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:35.146815", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:37.368844", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.29s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:37.379287", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 5", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:37.385285", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:37.523684", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.38s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:37.526202", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 6", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:37.530404", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:39.291637", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=1.91s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:39.291637", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 7", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:39.291637", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:40.052527", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.52s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:40.062612", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 8", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:40.074988", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:41.425394", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.13s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:41.425394", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 9", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:41.425394", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:42.156549", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.08s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:42.157144", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 10", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:42.157144", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:43.649750", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.22s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:43.649750", "level": "INFO", "logger": "app.services.summarizer", "message": "Summarizing chunk 11", "module": "summarizer", "function": "summarize_chunk", "line": 449}
+{"timestamp": "2026-02-23T17:15:43.649750", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:44.390020", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.23s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:45.575960", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=1.92s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:45.577959", "level": "INFO", "logger": "app.services.summarizer", "message": "Parallel chunk summarization completed", "module": "summarizer", "function": "parallel_chunk_summarization", "line": 561}
+{"timestamp": "2026-02-23T17:15:45.583131", "level": "INFO", "logger": "app.services.summarizer", "message": "Valid chunk summaries: 11/11", "module": "summarizer", "function": "run_hierarchical_summarization", "line": 588}
+{"timestamp": "2026-02-23T17:15:45.585145", "level": "INFO", "logger": "app.services.summarizer", "message": "Generating section summary 1", "module": "summarizer", "function": "summarize_section", "line": 466}
+{"timestamp": "2026-02-23T17:15:45.587463", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:47.566968", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=1.98s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:47.566968", "level": "INFO", "logger": "app.services.summarizer", "message": "Generating section summary 2", "module": "summarizer", "function": "summarize_section", "line": 466}
+{"timestamp": "2026-02-23T17:15:47.566968", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:49.573517", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=2.0s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:49.573517", "level": "INFO", "logger": "app.services.summarizer", "message": "Generating executive summary", "module": "summarizer", "function": "summarize_executive", "line": 504}
+{"timestamp": "2026-02-23T17:15:49.574647", "level": "INFO", "logger": "app.services.summarizer", "message": "Invoking Bedrock model", "module": "summarizer", "function": "invoke_model", "line": 383}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.services.summarizer", "message": "Bedrock response received | latency=1.42s", "module": "summarizer", "function": "invoke_model", "line": 415}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.services.summarizer", "message": "Hierarchical summarization completed", "module": "summarizer", "function": "run_hierarchical_summarization", "line": 601}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.services.pipeline", "message": "Hierarchical summarization completed | Time: 19.33s", "module": "pipeline", "function": "run_pipeline", "line": 126}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.models.schema", "message": "Schema validation successful | Chunks: 11 | Sections: 2", "module": "schema", "function": "log_validation_success", "line": 119}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.services.pipeline", "message": "Schema validation successful | Time: 0.0s", "module": "pipeline", "function": "run_pipeline", "line": 141}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.services.pipeline", "message": "Pipeline completed successfully | Total execution time: 19.58s", "module": "pipeline", "function": "run_pipeline", "line": 148}
+{"timestamp": "2026-02-23T17:15:50.994838", "level": "INFO", "logger": "app.api.api", "message": "Summarization completed successfully for 1906.03106v1.pdf", "module": "api", "function": "summarize_document", "line": 78}
+{"timestamp": "2026-02-23T17:15:51.006517", "level": "INFO", "logger": "app.api.api", "message": "Temporary file deleted: .\\temp_b6781d7985264dc790d4e476e957d69d_1906.03106v1.pdf", "module": "api", "function": "summarize_document", "line": 97}
+{"timestamp": "2026-02-23T17:15:51.007545", "level": "INFO", "logger": "app.models.schema", "message": "Schema validation successful | Chunks: 11 | Sections: 2", "module": "schema", "function": "log_validation_success", "line": 119}
+2026-02-23 22:46:18,742 | INFO | app.api.api | Received summarization request: 1906.03106v1.pdf
+2026-02-23 22:46:18,742 | INFO | app.api.api | Uploaded file size: 0.80 MB
+2026-02-23 22:46:18,760 | INFO | app.api.api | Temporary file created at .\temp_fc1e01f50ff646dbbb2e6faec8089ee0_1906.03106v1.pdf
+2026-02-23 22:46:18,760 | INFO | app.api.api | Starting summarization pipeline
+2026-02-23 22:46:18,781 | INFO | app.services.pipeline | Pipeline started for file: .\temp_fc1e01f50ff646dbbb2e6faec8089ee0_1906.03106v1.pdf
+2026-02-23 22:46:18,781 | INFO | app.services.ingestion | Loading document: .\temp_fc1e01f50ff646dbbb2e6faec8089ee0_1906.03106v1.pdf
+2026-02-23 22:46:18,781 | INFO | app.services.ingestion | Detected file type: .pdf
+2026-02-23 22:46:18,781 | INFO | app.services.ingestion | Starting PDF extraction: .\temp_fc1e01f50ff646dbbb2e6faec8089ee0_1906.03106v1.pdf
+2026-02-23 22:46:18,865 | INFO | app.services.ingestion | PDF extraction completed | Pages extracted: 10 | Characters: 54401
+2026-02-23 22:46:18,865 | INFO | app.services.ingestion | Document ingestion completed successfully
+2026-02-23 22:46:18,865 | INFO | app.services.pipeline | Document ingestion completed | Characters extracted: 54401 | Time: 0.08s
+2026-02-23 22:46:18,865 | INFO | app.services.chunking | Starting document chunking
+2026-02-23 22:46:18,865 | INFO | app.services.chunking | Chunk configuration | chunk_size=1400, overlap=100
+2026-02-23 22:46:19,161 | INFO | app.services.chunking | Chunking completed successfully | Total chunks: 11
+2026-02-23 22:46:19,161 | INFO | app.services.pipeline | Chunking completed | Total chunks: 11 | Time: 0.3s
+2026-02-23 22:46:19,161 | INFO | app.services.summarizer | Hierarchical summarization started
+2026-02-23 22:46:19,161 | INFO | app.services.summarizer | Starting parallel chunk summarization | workers=2
+2026-02-23 22:46:19,161 | INFO | app.services.summarizer | Summarizing chunk 1
+2026-02-23 22:46:19,161 | INFO | app.services.summarizer | Summarizing chunk 2
+2026-02-23 22:46:19,161 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:19,176 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:22,877 | INFO | app.services.summarizer | Bedrock response received | latency=3.7s
+2026-02-23 22:46:22,878 | INFO | app.services.summarizer | Summarizing chunk 3
+2026-02-23 22:46:22,879 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:22,941 | INFO | app.services.summarizer | Bedrock response received | latency=3.76s
+2026-02-23 22:46:22,943 | INFO | app.services.summarizer | Summarizing chunk 4
+2026-02-23 22:46:22,943 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:24,751 | INFO | app.services.summarizer | Bedrock response received | latency=1.8s
+2026-02-23 22:46:24,751 | INFO | app.services.summarizer | Summarizing chunk 5
+2026-02-23 22:46:24,751 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:25,269 | INFO | app.services.summarizer | Bedrock response received | latency=2.39s
+2026-02-23 22:46:25,281 | INFO | app.services.summarizer | Summarizing chunk 6
+2026-02-23 22:46:25,281 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:26,440 | INFO | app.services.summarizer | Bedrock response received | latency=1.67s
+2026-02-23 22:46:26,440 | INFO | app.services.summarizer | Summarizing chunk 7
+2026-02-23 22:46:26,440 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:28,274 | INFO | app.services.summarizer | Bedrock response received | latency=1.83s
+2026-02-23 22:46:28,274 | INFO | app.services.summarizer | Summarizing chunk 8
+2026-02-23 22:46:28,275 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:29,618 | INFO | app.services.summarizer | Bedrock response received | latency=4.34s
+2026-02-23 22:46:29,623 | ERROR | app.services.summarizer | Invalid JSON returned by model
+2026-02-23 22:46:29,640 | INFO | app.services.summarizer | Summarizing chunk 9
+2026-02-23 22:46:29,643 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:30,810 | INFO | app.services.summarizer | Bedrock response received | latency=2.53s
+2026-02-23 22:46:30,811 | INFO | app.services.summarizer | Summarizing chunk 10
+2026-02-23 22:46:30,812 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:31,658 | INFO | app.services.summarizer | Bedrock response received | latency=2.01s
+2026-02-23 22:46:31,660 | INFO | app.services.summarizer | Summarizing chunk 11
+2026-02-23 22:46:31,660 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:32,525 | INFO | app.services.summarizer | Bedrock response received | latency=1.71s
+2026-02-23 22:46:33,623 | INFO | app.services.summarizer | Bedrock response received | latency=1.96s
+2026-02-23 22:46:33,625 | INFO | app.services.summarizer | Parallel chunk summarization completed
+2026-02-23 22:46:33,626 | INFO | app.services.summarizer | Valid chunk summaries: 10/11
+2026-02-23 22:46:33,626 | INFO | app.services.summarizer | Generating section summary 1
+2026-02-23 22:46:33,627 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:35,581 | INFO | app.services.summarizer | Bedrock response received | latency=1.95s
+2026-02-23 22:46:35,582 | INFO | app.services.summarizer | Generating section summary 2
+2026-02-23 22:46:35,583 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:37,093 | INFO | app.services.summarizer | Bedrock response received | latency=1.51s
+2026-02-23 22:46:37,096 | INFO | app.services.summarizer | Generating executive summary
+2026-02-23 22:46:37,097 | INFO | app.services.summarizer | Invoking Bedrock model
+2026-02-23 22:46:38,589 | INFO | app.services.summarizer | Bedrock response received | latency=1.49s
+2026-02-23 22:46:38,589 | INFO | app.services.summarizer | Hierarchical summarization completed
+2026-02-23 22:46:38,589 | INFO | app.services.pipeline | Hierarchical summarization completed | Time: 19.43s
+2026-02-23 22:46:38,589 | INFO | app.models.schema | Schema validation successful | Chunks: 11 | Sections: 2
+2026-02-23 22:46:38,589 | INFO | app.services.pipeline | Schema validation successful | Time: 0.0s
+2026-02-23 22:46:38,589 | INFO | app.services.pipeline | Pipeline completed successfully | Total execution time: 19.81s
+2026-02-23 22:46:38,589 | INFO | app.api.api | Summarization completed successfully for 1906.03106v1.pdf
+2026-02-23 22:46:38,605 | INFO | app.api.api | Temporary file deleted: .\temp_fc1e01f50ff646dbbb2e6faec8089ee0_1906.03106v1.pdf
+2026-02-23 22:46:38,606 | INFO | app.models.schema | Schema validation successful | Chunks: 11 | Sections: 2

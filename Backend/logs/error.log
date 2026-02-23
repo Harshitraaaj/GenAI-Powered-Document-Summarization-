@@ -1,0 +1,28 @@
+2026-02-23 22:29:47,261 | ERROR | app.services.pipeline | Pipeline execution failed
+Traceback (most recent call last):
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\app\services\pipeline.py", line 135, in run_pipeline
+    validated_output = SummarizationOutput(**raw_result)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: app.models.schema.SummarizationOutput() argument after ** must be a mapping, not NoneType
+2026-02-23 22:29:47,273 | ERROR | app.api.api | Pipeline execution failed for file: 1906.03106v1.pdf
+Traceback (most recent call last):
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\app\api\api.py", line 76, in summarize_document
+    result = await run_in_threadpool(run_pipeline, temp_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsraj\Downloads\PROJECT\GenAi Document Summarizer\Backend\app\services\pipeline.py", line 135, in run_pipeline
+    validated_output = SummarizationOutput(**raw_result)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: app.models.schema.SummarizationOutput() argument after ** must be a mapping, not NoneType
+2026-02-23 22:46:29,623 | ERROR | app.services.summarizer | Invalid JSON returned by model
