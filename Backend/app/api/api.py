@@ -6,92 +6,89 @@ import logging
 
 from app.services.pipeline import run_pipeline
 from app.models.schema import SummarizationOutput
+from app.core.config import (
+    APP_TITLE,
+    MAX_FILE_SIZE_MB,
+    ALLOWED_FILE_TYPES,
+    TEMP_DIR,
+    TEMP_FILE_PREFIX,
+)
 
+app = FastAPI(title=APP_TITLE)
 
-app = FastAPI(title="GenAI Document Summarization API")
-
-MAX_FILE_SIZE_MB = 10
-
-# Use centralized logger
 logger = logging.getLogger(__name__)
 
 
 @app.get("/", tags=["Health"])
 async def health() -> dict:
-    """
-    Health check endpoint to verify API status.
-    """
     logger.info("Health check endpoint accessed")
     return {"status": "ok"}
 
 
-# Summarization endpoint
-@app.post("/summarize", response_model=SummarizationOutput, tags=["Summarization"])
-async def summarize_document(file: UploadFile = File(...)) -> SummarizationOutput:
-    """
-    Accepts a PDF or TXT document and returns
-    hierarchical structured summaries.
-    """
+@app.post(
+    "/summarize",
+    response_model=SummarizationOutput,
+    tags=["Summarization"],
+)
+async def summarize_document(
+    file: UploadFile = File(...)
+) -> SummarizationOutput:
 
     logger.info(f"Received summarization request: {file.filename}")
 
-    # Validate file type
-    if not file.filename.lower().endswith((".pdf", ".txt")):
+    #File type validation
+    if not file.filename.lower().endswith(ALLOWED_FILE_TYPES):
         logger.warning(f"Invalid file type uploaded: {file.filename}")
         raise HTTPException(
             status_code=400,
-            detail="Only PDF and TXT files are supported."
+            detail="Only supported file types allowed."
         )
 
-    # Read file contents
     contents = await file.read()
     file_size_mb = len(contents) / (1024 * 1024)
 
     logger.info(f"Uploaded file size: {file_size_mb:.2f} MB")
 
-    # Validate file size
+    #File size validation
     if file_size_mb > MAX_FILE_SIZE_MB:
-        logger.warning(
-            f"File too large: {file.filename} ({file_size_mb:.2f} MB)"
-        )
         raise HTTPException(
             status_code=400,
             detail=f"File too large. Max size allowed is {MAX_FILE_SIZE_MB}MB."
         )
 
-    # Create temporary file
-    temp_filename = f"temp_{uuid.uuid4().hex}_{file.filename}"
-    temp_path = os.path.join(".", temp_filename)
+    # Temp file path from config
+    temp_filename = (
+        f"{TEMP_FILE_PREFIX}_"
+        f"{uuid.uuid4().hex}_{file.filename}"
+    )
+
+    temp_path = TEMP_DIR / temp_filename
 
     try:
-        # Save uploaded file
         with open(temp_path, "wb") as buffer:
             buffer.write(contents)
 
         logger.info(f"Temporary file created at {temp_path}")
 
-        # Run pipeline
-        logger.info("Starting summarization pipeline")
-
-        result = await run_in_threadpool(run_pipeline, temp_path)
+        result = await run_in_threadpool(
+            run_pipeline,
+            str(temp_path)
+        )
 
         logger.info(
-            f"Summarization completed successfully for {file.filename}"
+            f"Summarization completed for {file.filename}"
         )
 
         return result
 
     except Exception:
-        logger.exception(
-            f"Pipeline execution failed for file: {file.filename}"
-        )
+        logger.exception("Pipeline execution failed")
         raise HTTPException(
             status_code=500,
             detail="Pipeline execution failed."
         )
 
     finally:
-        # Cleanup temporary file
-        if os.path.exists(temp_path):
-            os.remove(temp_path)
+        if temp_path.exists():
+            temp_path.unlink()
             logger.info(f"Temporary file deleted: {temp_path}")

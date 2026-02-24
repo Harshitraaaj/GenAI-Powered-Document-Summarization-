@@ -11,7 +11,6 @@ from app.api.api import app
 setup_logger()
 
 # Automatically detect file type and extract text.
-
 def main():
     
     if len(sys.argv) < 2:
